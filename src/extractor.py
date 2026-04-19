@@ -60,6 +60,30 @@ def extract_alert_fields(alert: dict) -> dict:
         get_nested(alert, "data", "destip"),
     )
 
+    srcuser = first_valid(
+        get_nested(alert, "data", "srcuser"),
+    )
+
+    dstuser = first_valid(
+        get_nested(alert, "data", "dstuser"),
+    )
+
+    command = first_valid(
+        get_nested(alert, "data", "command"),
+    )
+
+    location = first_valid(
+        alert.get("location"),
+    )
+
+    decoder_name = first_valid(
+        get_nested(alert, "decoder", "name"),
+    )
+
+    program_name = first_valid(
+        get_nested(alert, "predecoder", "program_name"),
+    )
+
     full_log = first_valid(
         alert.get("full_log"),
         get_nested(alert, "data", "alert", "signature"),
@@ -74,6 +98,12 @@ def extract_alert_fields(alert: dict) -> dict:
         "agent_name": agent_name,
         "srcip": srcip,
         "dstip": dstip,
+        "srcuser": srcuser,
+        "dstuser": dstuser,
+        "command": command,
+        "location": location,
+        "decoder_name": decoder_name,
+        "program_name": program_name,
         "full_log": full_log,
     }
 

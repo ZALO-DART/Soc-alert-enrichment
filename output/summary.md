@@ -1,18 +1,31 @@
 # SOC Alert Summary
 
-**Total de alertas analizadas:** 2
+**Total de alertas analizadas:** 50
 
 ## Alertas por severidad
-- Nivel 5: 1
-- Nivel 10: 1
+- Nivel 3: 50
 
 ## Reglas más frecuentes
-- sshd: authentication failed: 1
-- Suricata: Alert - ET SCAN Nmap Scripting Engine User-Agent Detected: 1
+- Suricata: Alert - SURICATA STREAM CLOSEWAIT FIN out of window: 18
+- Suricata: Alert - SURICATA STREAM FIN out of window: 14
+- PAM: Login session closed.: 6
+- Successful sudo to ROOT executed.: 5
+- PAM: Login session opened.: 5
+- Suricata: Alert - SURICATA STREAM ESTABLISHED packet out of window: 2
 
 ## Agentes con más alertas
-- ubuntu-suricata: 2
+- ubuntu-suricata: 34
+- wazuh-server: 16
 
-## IPs origen más repetidas
-- 192.168.0.10: 1
-- 192.168.0.20: 1
+## Usuarios origen más frecuentes
+- wazuh-user: 10
+
+## Comandos más observados
+- /usr/bin/nano /var/ossec/etc/decoders/local_decoder.xml: 2
+- /var/ossec/bin/wazuh-logtest: 2
+- /usr/bin/nano /var/ossec/etc/rules/local_rules.xml: 1
+
+## Decoders más usados
+- json: 34
+- pam: 11
+- sudo: 5
